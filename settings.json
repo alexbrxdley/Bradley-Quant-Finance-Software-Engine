@@ -1,0 +1,32 @@
+{
+  "default_tickers": ["AAPL", "MSFT", "GOOGL", "AMZN"],
+  "default_start_date": "2022-01-01",
+  "risk_free_rate": 0.045,
+  "market_index_ticker": "SPY",
+  "capital_budgeting": {
+    "default_discount_rate": 0.08
+  },
+  "retirement": {
+    "annual_401k_limit_under_50": 23500,
+    "annual_401k_limit_50_plus": 32000,
+    "annual_401k_limit_60_to_63": 34750,
+    "note": "IRS 401k contribution limits change every year and this project's knowledge of them may lag the current year. Verify the real, current-year limit at irs.gov and update these numbers -- this file is the single source of truth the code reads from."
+  },
+  "portfolio_optimization": {
+    "risk_aversion": 0.5,
+    "allow_short_selling": false,
+    "efficient_frontier_points": 25
+  },
+  "option_pricing": {
+    "monte_carlo_simulations": 100000,
+    "random_seed": 42
+  },
+  "risk_analysis": {
+    "var_confidence_level": 0.95,
+    "trading_periods_per_year": 252
+  },
+  "output": {
+    "visualizations_dir": "visualizations",
+    "data_cache_dir": "data"
+  }
+}

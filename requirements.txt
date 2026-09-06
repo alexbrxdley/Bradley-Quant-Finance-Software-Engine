@@ -1,0 +1,15 @@
+# Core
+numpy
+pandas
+scipy
+numpy_financial
+matplotlib>=3.5  # uses the modern mpl.colormaps[] API, not the removed cm.get_cmap()
+
+# Data
+yfinance
+
+# Quant / quantum (install when you're ready to build the quantum modules)
+# qiskit
+# qiskit-optimization
+# qiskit-algorithms
+# qiskit-finance

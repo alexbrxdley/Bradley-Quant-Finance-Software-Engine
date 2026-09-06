@@ -1,0 +1,180 @@
+================================================================================
+  BRADLEY QUANT -- SCENARIO GUIDE
+  Which tools to use, in what order, for a real financial situation.
+================================================================================
+
+This file complements glossary.txt. Where glossary.txt explains what each
+tool DOES, this file explains WHEN and in WHAT ORDER you'd actually reach
+for them for a real personal (or corporate) financial decision. Tool
+numbers reference glossary.txt.
+
+The throughline across almost every personal scenario: Net Worth (#14),
+Debt-to-Income Ratio (#25), and Emergency Fund (#20) are almost always the
+starting-gate checks before any bigger decision -- while Risk Analysis
+(#9) and Risk-Adjusted Performance (#10) are tools you come back to
+repeatedly over time, not just run once.
+
+
+--------------------------------------------------------------------------------
+1. PLANNING FOR RETIREMENT
+--------------------------------------------------------------------------------
+  1. Financial Health Scorecard (#26) -- baseline check before committing
+     money long-term
+  2. Net Worth (#14) -- know your starting point
+  3. Emergency Fund (#20) -- lock in your safety net first
+  4. Traditional vs. Roth (#22) -- decide the tax treatment of new
+     contributions
+  5. Retirement Projection (#11) -- model the actual growth
+  6. Asset Allocation Questionnaire (#15) -- find your risk tolerance
+  7. Portfolio Optimization (#7) -- build the investment mix
+  8. Sequence-of-Returns Risk (#23) -- understand the risk that shows up
+     once you start withdrawing
+  9. Risk Analysis / VaR-CVaR (#9) and Risk-Adjusted Performance (#10) --
+     ongoing checks as the account grows
+
+
+--------------------------------------------------------------------------------
+2. BUYING A HOME
+--------------------------------------------------------------------------------
+  1. Net Worth (#14) -- do you have the down payment without gutting
+     everything else
+  2. Debt-to-Income Ratio (#25) -- the number your lender will calculate
+     anyway
+  3. Emergency Fund (#20) -- make sure the down payment doesn't wipe out
+     your cushion
+  4. Time Value of Money (#1) -- sanity-check rent-vs-buy
+  5. Loan/Mortgage Amortization (#12) -- compare actual loan offers
+
+
+--------------------------------------------------------------------------------
+3. GETTING OUT OF DEBT
+--------------------------------------------------------------------------------
+  1. Net Worth (#14) -- see the whole picture, not just one balance
+  2. Debt-to-Income Ratio (#25) -- understand how strained your income
+     already is
+  3. Budgeting / 50-30-20 (#19) -- find the cash you can redirect
+  4. Debt Payoff Strategy (#13) -- build the real plan, Avalanche vs.
+     Snowball
+  5. Emergency Fund (#20) -- decide how much stays liquid while you
+     attack debt
+
+
+--------------------------------------------------------------------------------
+4. STARTING TO INVEST FOR THE FIRST TIME
+--------------------------------------------------------------------------------
+  1. Asset Allocation Questionnaire (#15) -- risk tolerance before
+     picking anything
+  2. Risk & Portfolio Statistics (#6) -- understand what "risk" even
+     means mathematically
+  3. Portfolio Optimization (#7) -- build a diversified starting mix
+  4. Stock Trend Analysis (#27) / Stock Comparison (#28) -- research
+     specific holdings
+  5. Risk-Adjusted Performance (#10) -- judge your results properly once
+     you have a track record
+
+
+--------------------------------------------------------------------------------
+5. PROTECTING YOUR FAMILY (INSURANCE)
+--------------------------------------------------------------------------------
+  1. Net Worth (#14) -- baseline of what you already have
+  2. Life Insurance Needs / DIME (#24) -- estimate the actual coverage gap
+  3. Emergency Fund (#20) -- insurance and liquid savings do different
+     jobs; you want both
+
+
+--------------------------------------------------------------------------------
+6. BECOMING A LANDLORD / BUYING A RENTAL PROPERTY
+--------------------------------------------------------------------------------
+  1. Net Worth (#14) and Debt-to-Income Ratio (#25) -- can you actually
+     afford this on top of what you owe
+  2. Loan/Mortgage Amortization (#12) -- model the financing
+  3. Rental Property Investment Analysis (#18) -- cap rate and
+     cash-on-cash return, the two numbers that decide if it's a good deal
+  4. Capital Budgeting / NPV-IRR (#3) -- treat the purchase like a
+     project decision, same math as any other investment
+
+
+--------------------------------------------------------------------------------
+7. PICKING INDIVIDUAL STOCKS
+--------------------------------------------------------------------------------
+  1. Fundamental Ratio Analysis (#17) -- the fast screen: cheap or
+     expensive
+  2. DCF Valuation (#16) -- what the company's actually worth,
+     independent of price
+  3. Bond Pricing / YTM (#2) -- a useful comparison point when weighing
+     stock risk against what a bond would pay instead
+  4. Stock Trend Analysis (#27) and Stock Comparison (#28) -- the
+     research layer
+  5. Risk-Adjusted Performance (#10) -- judge how it's actually done, not
+     just whether it's up
+
+
+--------------------------------------------------------------------------------
+8. TRADING OR HEDGING WITH OPTIONS
+--------------------------------------------------------------------------------
+  1. Options Payoff Calculator (#4) -- understand the basic shape before
+     risking money
+  2. Option Pricing / Black-Scholes vs. Monte Carlo (#8) -- is what you'd
+     pay actually fair
+  3. Risk Analysis / VaR-CVaR (#9) -- options can lose fast; know your
+     real worst case
+  4. Risk-Adjusted Performance (#10) -- judge the strategy honestly over
+     time
+
+
+--------------------------------------------------------------------------------
+9. BUYING BONDS FOR YOUR OWN PORTFOLIO
+--------------------------------------------------------------------------------
+  1. Bond Pricing / YTM (#2) -- price it and know your real return
+  2. Risk & Portfolio Statistics (#6) -- see how it moves relative to the
+     rest of your holdings
+  3. Risk Analysis / VaR-CVaR (#9) -- bonds aren't risk-free; rate moves
+     still hurt
+
+
+--------------------------------------------------------------------------------
+10. A BIG PERSONAL INVESTMENT DECISION
+    (buying into a franchise, funding your own side business, grad
+    school as an investment)
+--------------------------------------------------------------------------------
+  1. Time Value of Money (#1) -- the foundational "is this worth it" math
+  2. Capital Budgeting / NPV-IRR (#3) -- the actual go/no-go decision
+  3. Risk & Portfolio Statistics (#6) -- model best-case/worst-case
+     outcomes, not just one guess
+
+
+--------------------------------------------------------------------------------
+11. SAVING FOR A BIG GOAL
+    (wedding, car, vacation, a future down payment)
+--------------------------------------------------------------------------------
+  1. Net Worth (#14) -- know what you're working with
+  2. Budgeting / 50-30-20 (#19) -- find the room in your monthly cash flow
+  3. Savings Goal Calculator + Rule of 72 (#21) -- exactly how much to
+     set aside and how growth helps
+  4. Emergency Fund (#20) -- make sure this goal doesn't cannibalize your
+     safety net
+
+
+--------------------------------------------------------------------------------
+12. FILING TAXES / MANAGING YOUR TAX BILL
+--------------------------------------------------------------------------------
+  1. Progressive Tax Calculator (#5) -- know your actual total tax and
+     effective rate
+  2. Traditional vs. Roth (#22) -- your contribution choices this year
+     directly change #1
+
+
+--------------------------------------------------------------------------------
+13. ANNUAL FINANCIAL CHECK-UP
+--------------------------------------------------------------------------------
+  1. Financial Health Scorecard (#26) -- the fast diagnostic
+  2. Net Worth (#14) -- track the trend year over year
+  3. Debt-to-Income Ratio (#25) and Emergency Fund (#20) -- the two
+     numbers worth rechecking annually
+  4. Budgeting (#19) -- recheck as income or expenses shift
+  5. Savings Goal Calculator (#21) -- are you still on pace
+  6. Traditional vs. Roth (#22) and Asset Allocation Questionnaire (#15)
+     -- worth revisiting only if your tax bracket or risk tolerance
+     genuinely changed
+
+================================================================================

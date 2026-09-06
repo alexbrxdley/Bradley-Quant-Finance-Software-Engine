@@ -1,0 +1,9 @@
+streamlit
+numpy
+pandas
+scipy
+numpy_financial
+matplotlib>=3.5
+Pillow
+yfinance
+groq

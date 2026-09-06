@@ -1,0 +1,360 @@
+================================================================================
+  BRADLEY QUANT -- GLOSSARY
+  What every tool in this project does, and why it matters.
+================================================================================
+
+This file explains every calculator/metric in plain language, for anyone
+reading through the project without a finance background. Where a term might
+be unfamiliar, a simple explanation follows in parentheses.
+
+Note: the tools in "Personal Finance Guide" and a few others below are
+standard textbook math, not advice from a licensed financial advisor, CFP
+(Certified Financial Planner), or tax professional. Verify anything real
+against current rules or a licensed professional before acting on it.
+
+
+--------------------------------------------------------------------------------
+CLASSICAL FINANCE
+--------------------------------------------------------------------------------
+
+1. Time Value of Money calculator
+   This answers the basic question: what is money worth over time? A dollar
+   today is worth more than a dollar in 10 years, because you could invest
+   today's dollar and let it grow. This tool calculates Future Value (what
+   your money grows to) using the formula FV = PV(1+r)^n, where PV is what
+   you have now (Present Value), r is your interest/growth rate, and n is
+   the number of years. Example: put in $1,000 at a 6% annual return for
+   10 years, and it tells you that grows to $1,790.85. This is the single
+   most foundational formula in all of finance -- almost everything else
+   builds on it.
+
+2. Bond pricing / YTM
+   A bond is essentially a loan you give to a company or government. They
+   pay you back with coupons (regular interest payments, like rent for
+   using your money) and then the full face value (the original loan
+   amount) at the end. This tool prices a bond given its coupon rate and
+   required return, and also solves for YTM (Yield to Maturity -- the real
+   annualized return you'd earn if you bought the bond today and held it
+   until it matures, which is different from just the coupon rate). This
+   is the number bond traders actually care about when deciding if a bond
+   is a good deal.
+
+3. Capital budgeting (NPV / IRR)
+   This is how a company (or you, personally) decides if a project or
+   investment is worth doing. NPV (Net Present Value) takes all the money
+   a project will earn in the future, converts it to today's dollars
+   (since future money is worth less, per #1 above), and subtracts what
+   it costs upfront. If NPV is positive, the project creates value -- it's
+   worth doing. IRR (Internal Rate of Return) is a related number: the
+   specific interest rate at which the project would break even (NPV = 0).
+   If IRR is higher than what you could earn elsewhere, take the project.
+
+4. Options payoff calculator (generates a chart)
+   An option is a contract that gives you the right -- but not the
+   obligation -- to buy or sell a stock at a fixed price by a certain
+   date. A call option is the right to buy at a set price (called the
+   strike price); you'd use this if you think the stock is going up.
+   A put option is the right to sell at a set price; you'd use this if
+   you think the stock is going down. This tool calculates your profit
+   or loss depending on where the stock price actually ends up, for both
+   buying and "writing" (selling) these contracts, and draws you an
+   actual chart of the payoff curve -- the classic hockey-stick-shaped
+   diagram you'll see in any finance textbook.
+
+5. Progressive tax calculator
+   In the U.S., income tax is progressive, meaning you don't pay one flat
+   rate on your whole income -- different chunks of your income get taxed
+   at different, increasing rates as you earn more (these chunks are
+   called tax brackets). A common misconception is thinking "I'm in the
+   24% bracket, so I pay 24% on everything" -- that's wrong. Only the
+   portion of income that falls within that bracket is taxed at that
+   rate; the rest of your income below it is taxed at the lower brackets'
+   rates. This tool calculates your actual total tax owed and your
+   effective tax rate (the real average rate you paid across your whole
+   income, which is always lower than your top bracket).
+
+6. Risk & portfolio statistics
+   This introduces how finance mathematically defines "risk." You give
+   it a few possible future economic scenarios (like "recession,"
+   "normal," "boom") with a return for each and how likely each one is.
+   From that, it calculates:
+     - Expected return -- the probability-weighted average outcome
+       (what you'd expect on average)
+     - Variance and standard deviation -- how much the actual outcomes
+       bounce around that average (this IS the mathematical definition
+       of risk in finance -- more bounce = more risk)
+     - Covariance -- how two different investments move in relation to
+       each other (do they go up and down together, or independently?)
+
+
+--------------------------------------------------------------------------------
+QUANT FINANCE
+--------------------------------------------------------------------------------
+
+7. Portfolio optimization (Markowitz) -- generates a chart
+   This is a famous piece of finance theory called Modern Portfolio
+   Theory, developed by Harry Markowitz. The idea: if you own multiple
+   stocks, you shouldn't just pick your favorites -- you should
+   mathematically find the mix of stocks that gives you the best possible
+   return for a given level of risk, by taking advantage of
+   diversification (owning things that don't all move the same way at
+   the same time, so your overall bumps smooth out). This tool runs that
+   optimization and plots the efficient frontier -- a curve showing the
+   best possible risk/return combinations achievable, so you can see
+   visually why some portfolios are objectively better than others.
+
+8. Option pricing (Black-Scholes vs. Monte Carlo)
+   This is about figuring out what an option (see #4) is actually worth
+   today, before it expires -- a much harder problem than just
+   calculating a payoff after the fact. Black-Scholes is a famous,
+   one-shot mathematical formula that instantly calculates a fair price.
+   Monte Carlo takes a completely different approach: it simulates
+   thousands of random possible future paths the stock price could take,
+   calculates the option's payoff in each simulated future, and averages
+   them all together. The point of running both: they should agree with
+   each other (in testing, they do -- ~$8.02 vs. ~$8.01), which is a nice
+   way to sanity-check that both methods are working correctly.
+
+9. Risk analysis (VaR / CVaR)
+   VaR (Value at Risk) answers: "What's the worst loss I'm likely to
+   see, X% of the time?" For example, a 95% VaR of 3% means: on 95% of
+   days, you won't lose more than 3%. But VaR says nothing about how bad
+   that remaining 5% of days could actually get. CVaR (Conditional VaR,
+   also called Expected Shortfall) fixes that -- it tells you the average
+   loss specifically on those worst days. CVaR is considered the more
+   complete, more honest risk number by risk managers.
+
+10. Risk-adjusted performance (Sharpe / Sortino / Treynor)
+    Raw returns can be misleading -- a strategy that returns 20% but is
+    wildly volatile (bounces up and down a lot) might actually be
+    "worse" than one that steadily returns 10%. These three ratios all
+    answer "how much return am I getting per unit of risk taken," just
+    with slightly different definitions of risk:
+      - Sharpe Ratio -- penalizes ANY volatility, up or down moves both
+        count against you
+      - Sortino Ratio -- only penalizes downside volatility (a fairer
+        measure, since nobody's upset about a big up day)
+      - Treynor Ratio -- measures return relative to beta (how much a
+        stock moves with the overall market), useful when you're already
+        diversified and only care about market-related risk
+
+
+--------------------------------------------------------------------------------
+PERSONAL FINANCE & PLANNING
+--------------------------------------------------------------------------------
+
+11. Retirement projection (401k / Roth IRA) -- generates a chart
+    A 401k and Roth IRA are retirement savings accounts with tax
+    advantages (more on the difference in #22). This tool takes your
+    age, how much you're currently saving monthly, any employer match
+    (many employers will add extra money to your 401k automatically if
+    you contribute -- essentially free money), and an assumed annual
+    return, then projects what your balance will grow to by retirement --
+    and plots the growth curve, which visually shows the power of
+    compound growth (your money makes money, and then that new money
+    makes money too, accelerating over time).
+
+12. Loan / mortgage amortization -- generates a chart
+    When you take out a loan (like a mortgage on a house), you pay it
+    back in equal monthly payments, but the mix of what each payment
+    covers changes over time -- early payments are mostly interest (the
+    cost of borrowing) with very little going toward the principal (the
+    actual amount you borrowed), and that flips toward the end of the
+    loan. This tool generates the full month-by-month breakdown (called
+    an amortization schedule) and shows exactly how much total interest
+    you'll pay over the life of the loan -- often a shockingly large
+    number (on a $400k mortgage at 6.5% over 30 years, you'd pay over
+    $510,000 in interest alone, more than the original loan itself).
+
+13. Debt payoff strategy (Avalanche vs. Snowball) -- generates a chart
+    If you have multiple debts, there are two popular strategies for
+    which to pay off first, once your minimums are covered: Avalanche
+    (attack the debt with the highest interest rate first --
+    mathematically optimal, saves the most money) and Snowball (attack
+    the smallest balance first -- not mathematically optimal, but gives
+    you quick psychological wins that can help you stay motivated). This
+    tool runs both strategies on your actual debts and shows you the
+    real dollar cost of choosing motivation over pure math -- so you can
+    make an informed trade-off instead of guessing.
+
+14. Net worth calculator
+    Simple but important: Net worth = everything you own (assets --
+    cash, investments, home value) minus everything you owe (liabilities
+    -- mortgage, credit cards, loans). This is the single number most
+    commonly used to track your overall financial progress over time.
+
+15. Asset allocation questionnaire
+    This asks a few questions about your timeline and how you'd react to
+    a market drop, scores your answers, and maps that score to one of
+    four generic, well-known "textbook" model portfolios (Conservative,
+    Moderate, Growth, Aggressive Growth) -- the same kind of framework
+    you'd see on any robo-advisor's signup quiz. Important honesty note:
+    this is explicitly educational, not personalized advice -- it
+    doesn't know your full financial picture (other assets, taxes,
+    specific goals), so treat the output as a starting conversation
+    point, not a final answer.
+
+
+--------------------------------------------------------------------------------
+CORPORATE FINANCE & VALUATION
+--------------------------------------------------------------------------------
+
+16. DCF company valuation
+    DCF (Discounted Cash Flow) is the method professional equity
+    research analysts use to figure out what a company (not just a
+    stock's current market price) is actually worth. The idea: project
+    how much cash the company will generate in future years, then
+    discount all of that back to today's dollars (same time-value-of-
+    money idea from #1) using a rate called WACC (Weighted Average Cost
+    of Capital -- basically, the blended return rate investors and
+    lenders require to give the company money). The output is an implied
+    share price -- what the stock should be worth based on the
+    underlying business, which you can then compare to what it's
+    actually trading for.
+
+17. Fundamental ratio analysis
+    These are the standard "at a glance" numbers used to judge whether a
+    stock is cheap or expensive, and whether the underlying company is
+    healthy:
+      - P/E (Price to Earnings) -- how many dollars you're paying for
+        each dollar of the company's profit
+      - P/B (Price to Book) -- price relative to the company's
+        accounting net worth
+      - ROE (Return on Equity) -- how efficiently the company turns
+        shareholders' money into profit
+
+
+--------------------------------------------------------------------------------
+REAL ESTATE
+--------------------------------------------------------------------------------
+
+18. Rental property investment analysis
+    For evaluating whether a rental property is a good investment, real
+    estate investors rely on two key numbers:
+      - Cap Rate (Capitalization Rate) -- the property's return ignoring
+        the mortgage entirely, just income relative to price. Useful for
+        comparing properties apples-to-apples.
+      - Cash-on-Cash Return -- your actual return on the real cash you
+        put in (the down payment), accounting for the mortgage payment.
+        This is the number that matters if you're financing the
+        purchase, since it reflects leverage (using borrowed money to
+        amplify returns).
+
+
+--------------------------------------------------------------------------------
+PERSONAL FINANCE GUIDE
+--------------------------------------------------------------------------------
+Every tool below opens with a disclaimer in the program itself: this is
+standard textbook math, not advice from a licensed financial advisor, CFP,
+or tax professional -- verify anything real against current rules or a
+professional before acting.
+
+19. Budgeting (50/30/20 rule)
+    A simple, widely-taught budgeting framework: allocate 50% of your
+    take-home pay to needs (rent, groceries, essentials), 30% to wants
+    (dining out, entertainment), and 20% to savings and extra debt
+    payoff. It's a starting template, not a strict rule.
+
+20. Emergency fund calculator
+    Standard financial guidance says you should keep 3-6 months of
+    essential expenses in an easily-accessible account (not invested in
+    the stock market) before investing aggressively -- this is your
+    buffer against job loss or a financial emergency, so you never have
+    to sell investments at a bad time or go into debt to cover a
+    surprise expense. This tool calculates your target amount and how
+    long it'll take you to get there at your current saving rate.
+
+21. Savings goal calculator (+ Rule of 72)
+    If you have a specific goal (a house down payment, a wedding, a car)
+    with a dollar amount and a deadline, this calculates exactly how
+    much you need to save each month to hit it -- accounting for any
+    investment growth along the way. It also includes the Rule of 72, a
+    quick mental-math trick: divide 72 by your expected annual return
+    (as a percentage) to estimate how many years it takes your money to
+    double. At 8% return, that's roughly 9 years.
+
+22. Traditional vs. Roth tax treatment comparison
+    Traditional accounts (regular 401k, Traditional IRA) let you
+    contribute money before it's taxed (lowering your taxable income
+    now), but you pay income tax on it when you withdraw in retirement.
+    Roth accounts (Roth 401k, Roth IRA) work the opposite way -- you
+    contribute money after it's already been taxed, but then all future
+    growth and withdrawals are completely tax-free. The tool runs the
+    actual math on both, given your current tax rate and an assumed
+    future tax rate, and proves a genuinely interesting textbook result:
+    if your tax rate never changes, the two options are mathematically
+    identical -- the entire decision hinges on whether you expect to be
+    in a higher or lower tax bracket in retirement than you are now,
+    which nobody can know for certain.
+
+23. Sequence-of-returns risk demo -- generates a chart
+    This is a subtle but important concept for anyone withdrawing money
+    in retirement: it's not just the average return that matters, but
+    the order in which good and bad years happen. If a market crash hits
+    in your first few retirement years -- right when you're also pulling
+    money out to live on -- you're forced to sell shares at depressed
+    prices, permanently damaging how long your money lasts, even if the
+    exact same returns happen in a different order and everything works
+    out fine. This tool proves it with real math: it takes one set of
+    ten annual returns (averaging 4.1%), runs them forward and reversed,
+    and shows the ending balance differs by over $200,000 -- same
+    average return, same withdrawals, purely different order.
+
+24. Life insurance needs (DIME method)
+    DIME is a well-known acronym/framework for estimating how much life
+    insurance coverage a family might need: Debt (non-mortgage debts
+    like credit cards or car loans), Income (how many years of your
+    income your family would need replaced), Mortgage (the remaining
+    balance, to pay off the home), and Education (future costs like
+    college for kids). Add them together and you get a rough estimate of
+    total coverage needed -- a standard rule-of-thumb, not a substitute
+    for a full needs analysis from a licensed insurance agent.
+
+25. Debt-to-income (DTI) ratio
+    This is the number lenders look at when deciding whether to approve
+    you for new debt (especially a mortgage): what percentage of your
+    gross monthly income is already going toward debt payments? Under
+    36% is generally considered healthy; above 43% often makes
+    qualifying for new loans harder. This tool calculates your ratio and
+    tells you which zone you're in.
+
+
+--------------------------------------------------------------------------------
+COMPOSITE & STOCK MARKET TOOLS (Visualization Studio only)
+--------------------------------------------------------------------------------
+These live inside the Visualization Studio (main menu option 26) rather than
+as standalone numbered calculators, since each one is built to generate
+multiple visualizations at once rather than a single number.
+
+26. Financial Health Scorecard
+    Combines three of the metrics above (DTI ratio, emergency fund
+    coverage, savings rate) into one composite profile, normalized to a
+    0-100 scale per category. Rendered as a radar chart where each axis
+    is colored red-to-green by its own value -- so at a glance, you can
+    see exactly which part of your financial picture is weak, not just
+    a pile of separate numbers.
+
+27. Stock Trend Analysis
+    Pulls real price history for a single ticker (via yfinance) and
+    overlays standard technical-analysis indicators:
+      - SMA (Simple Moving Average) -- the average price over a recent
+        window, smooths out day-to-day noise
+      - Bollinger Bands -- a band above and below the moving average;
+        price near the edges suggests it's expensive or cheap relative
+        to its recent range
+      - RSI (Relative Strength Index) -- a 0-100 momentum gauge;
+        traditionally, above 70 suggests "overbought," below 30 suggests
+        "oversold" (a rule of thumb, not a guarantee)
+    If there's no internet access to fetch real data, this tool falls
+    back to a clearly-labeled simulated price series so the feature
+    still works for demonstration purposes.
+
+28. Stock Comparison (Multi-Ticker)
+    Compares several stocks side by side: risk (volatility) vs. return
+    on one scatter plot, a correlation network showing which stocks move
+    together, small-multiple price trend charts, and a box plot of
+    return spread per stock. Useful for spotting which stocks in a
+    watchlist are genuinely diversifying each other vs. which move in
+    lockstep.
+
+================================================================================
