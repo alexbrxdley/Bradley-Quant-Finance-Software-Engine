@@ -1,0 +1,356 @@
+{
+  "_comment": "Each entry describes one calculator function (name, description, input_schema). The AI decides WHICH of these to call and with what arguments; app.py converts input_schema into whatever format the active provider (Groq, by default) expects, then actually executes the matching Python function and returns the result.",
+  "tools": [
+    {
+      "name": "time_value_of_money",
+      "description": "Calculates the future value of a lump sum given a present value, interest rate, and number of years.",
+      "maps_to": "python.classical.tvm.fv_lump_sum",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pv": {
+            "type": "number",
+            "description": "Present value"
+          },
+          "r": {
+            "type": "number",
+            "description": "Annual interest rate as a decimal, e.g. 0.06"
+          },
+          "n": {
+            "type": "number",
+            "description": "Number of years"
+          }
+        },
+        "required": [
+          "pv",
+          "r",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "bond_price",
+      "description": "Prices a coupon-paying bond given its face value, coupon rate, yield to maturity, and years to maturity.",
+      "maps_to": "python.classical.bonds.bond_price",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "face_value": {
+            "type": "number"
+          },
+          "coupon_rate": {
+            "type": "number"
+          },
+          "ytm": {
+            "type": "number"
+          },
+          "n": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "face_value",
+          "coupon_rate",
+          "ytm",
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "npv_irr",
+      "description": "Calculates NPV and IRR for a capital budgeting decision given a discount rate and a series of cash flows.",
+      "maps_to": "python.classical.capital_budgeting.npv / irr",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "discount_rate": {
+            "type": "number"
+          },
+          "cash_flows": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "First entry is the initial investment (negative), rest are inflows"
+          }
+        },
+        "required": [
+          "discount_rate",
+          "cash_flows"
+        ]
+      }
+    },
+    {
+      "name": "portfolio_optimization",
+      "description": "Runs classical Markowitz mean-variance optimization to find the minimum-variance portfolio weights for a set of assets.",
+      "maps_to": "python.quant.portfolio_optimization.classical_min_variance",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mean_returns": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "covariance_matrix": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "required": [
+          "asset_names",
+          "mean_returns",
+          "covariance_matrix"
+        ]
+      }
+    },
+    {
+      "name": "option_pricing",
+      "description": "Prices a European call option using Black-Scholes and Monte Carlo simulation.",
+      "maps_to": "python.quant.option_pricing.black_scholes_call / monte_carlo_call",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "spot": {
+            "type": "number"
+          },
+          "strike": {
+            "type": "number"
+          },
+          "risk_free_rate": {
+            "type": "number"
+          },
+          "volatility": {
+            "type": "number"
+          },
+          "time_to_expiration_years": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "spot",
+          "strike",
+          "risk_free_rate",
+          "volatility",
+          "time_to_expiration_years"
+        ]
+      }
+    },
+    {
+      "name": "retirement_projection",
+      "description": "Projects 401k/IRA balance growth given age, contributions, employer match, and expected return.",
+      "maps_to": "python.personal.retirement_planning.project_retirement_balance",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "current_age": {
+            "type": "integer"
+          },
+          "retirement_age": {
+            "type": "integer"
+          },
+          "current_balance": {
+            "type": "number"
+          },
+          "monthly_contribution": {
+            "type": "number"
+          },
+          "employer_match_pct": {
+            "type": "number"
+          },
+          "annual_return": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "current_age",
+          "retirement_age",
+          "current_balance",
+          "monthly_contribution",
+          "employer_match_pct",
+          "annual_return"
+        ]
+      }
+    },
+    {
+      "name": "traditional_vs_roth",
+      "description": "Compares the after-tax value of Traditional vs. Roth retirement contributions given current and assumed future tax rates.",
+      "maps_to": "python.personal.traditional_vs_roth.compare_traditional_vs_roth",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "annual_contribution": {
+            "type": "number"
+          },
+          "years": {
+            "type": "number"
+          },
+          "annual_return": {
+            "type": "number"
+          },
+          "current_tax_rate": {
+            "type": "number"
+          },
+          "retirement_tax_rate": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "annual_contribution",
+          "years",
+          "annual_return",
+          "current_tax_rate",
+          "retirement_tax_rate"
+        ]
+      }
+    },
+    {
+      "name": "debt_payoff_strategy",
+      "description": "Compares Avalanche vs. Snowball debt payoff strategies given a list of debts and an extra monthly payment amount.",
+      "maps_to": "python.personal.debt_payoff.simulate_payoff",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "debts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "balance": {
+                  "type": "number"
+                },
+                "rate": {
+                  "type": "number"
+                },
+                "min_payment": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "extra_monthly_payment": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "debts",
+          "extra_monthly_payment"
+        ]
+      }
+    },
+    {
+      "name": "dcf_valuation",
+      "description": "Values a company using Discounted Cash Flow analysis, given projected free cash flows, discount rate, terminal growth rate, and shares outstanding.",
+      "maps_to": "python.valuation.dcf.dcf_valuation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "free_cash_flows": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "discount_rate": {
+            "type": "number"
+          },
+          "terminal_growth_rate": {
+            "type": "number"
+          },
+          "shares_outstanding": {
+            "type": "number"
+          },
+          "net_debt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "free_cash_flows",
+          "discount_rate",
+          "terminal_growth_rate",
+          "shares_outstanding"
+        ]
+      }
+    },
+    {
+      "name": "financial_health_scorecard",
+      "description": "Computes DTI ratio, emergency fund coverage, and savings rate, and returns a composite financial health profile suitable for a radar chart.",
+      "maps_to": "python.visuals.studio.collect_financial_health",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "monthly_debt_payments": {
+            "type": "number"
+          },
+          "gross_monthly_income": {
+            "type": "number"
+          },
+          "monthly_essential_expenses": {
+            "type": "number"
+          },
+          "current_emergency_savings": {
+            "type": "number"
+          },
+          "monthly_savings_amount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "monthly_debt_payments",
+          "gross_monthly_income",
+          "monthly_essential_expenses",
+          "current_emergency_savings",
+          "monthly_savings_amount"
+        ]
+      }
+    },
+    {
+      "name": "generate_visualization",
+      "description": "Generates a chart image from already-computed results, using the visualization engine (python/visuals/charts.py). Call this AFTER running the relevant calculation tool(s). Call it multiple times in one turn if more than one chart is genuinely relevant -- the app automatically combines all of them into a single dashboard afterward, so you don't need to build that yourself.",
+      "maps_to": "python.visuals.charts.*  /  python.visuals.dashboard.build_dashboard",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chart_type": {
+            "type": "string",
+            "description": "e.g. 'bar_chart', 'radar_chart', 'sankey_diagram', 'line_trend_chart'"
+          },
+          "color_mode": {
+            "type": "string",
+            "enum": [
+              "default",
+              "redgreen"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "description": "The chart-specific data payload matching the chosen chart_type's function signature"
+          },
+          "is_primary": {
+            "type": "boolean",
+            "description": "Set true for the ONE chart that's most central to answering the person's question (e.g. the growth curve for a 'how much do I need to invest' question). Leave false (or omit) for supporting/secondary charts. Mark at most one chart true per turn."
+          }
+        },
+        "required": [
+          "chart_type",
+          "data"
+        ]
+      }
+    }
+  ]
+}
